@@ -35,7 +35,7 @@ jobs:
         with:
           args: deploy --only functions --force
         env:
-          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
           PROJECT_ID: praxihub-app
 
   deploy_web:
@@ -82,5 +82,5 @@ jobs:
         with:
           args: deploy --only hosting,storage,firestore
         env:
-          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
           PROJECT_ID: praxihub-app
