@@ -27,8 +27,8 @@ exports.analyzeContract = functions.firestore
 
       try {
         const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        // Používame gemini-1.5-pro alebo 2.0-flash podľa dostupnosti, tu je 2.5-pro z promptu
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-pro" });
+        // Používame gemini-1.5-pro alebo 2.0-flash podľa dostupnosti, tu je 2.5-flash z promptu
+        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
         const fileUrl = newData.contract_url;
         if (!fileUrl) throw new Error("Chýba URL zmluvy");
@@ -114,7 +114,7 @@ exports.chatWithAI = functions.https.onCall(async (data, context) => {
 
   try {
     const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: "gemini-2.5-pro" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
     // Systémové inštrukcie pre Chatbota
     const systemPrompt = `
@@ -376,7 +376,7 @@ exports.findMatches = functions.https.onCall(async (data, context) => {
     }
 
     const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({ model: "gemini-2.5-pro" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
     const prompt = `
       You are a strict matchmaking engine. use ONLY the provided JSON data. DO NOT invent or assume any skills or requirements not explicitly listed. If a profile is empty, ignore it.
