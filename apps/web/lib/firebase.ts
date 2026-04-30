@@ -6,12 +6,13 @@ import { getStorage } from "firebase/storage";
 import { getFunctions } from "firebase/functions"; // Pridané
 
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  apiKey: "AIzaSyC6dsolm_YrcZ1Jy9kbTzLDNBgXxUEpp3E",
+  authDomain: "praxihub-lite.firebaseapp.com",
+  projectId: "praxihub-lite",
+  storageBucket: "praxihub-lite.firebasestorage.app",
+  messagingSenderId: "661958215420",
+  appId: "1:661958215420:web:8884bf320c93fa3aaeb979",
+  measurementId: "G-BBJT7FKS9J"
 };
 
 // Health Check: Verify if the config is loaded correctly
